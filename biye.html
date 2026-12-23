@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বিয়ের দাওয়াত</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f3d38;--paper:#fdf8ee;--ink:#23302c;--red:#a3173f;--gold:#e6a21a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 'Hind Siliguri',sans-serif;text-align:center}
+h1,h2{font-family:'Tiro Bangla',serif;font-weight:400;color:var(--red)}
+h1{font-size:2.8rem;line-height:1.35}
+h2{font-size:1.6rem;margin-bottom:10px}
+input,button,.btn{font:inherit;padding:11px 20px;border-radius:30px;border:1px solid var(--gold)}
+button,.btn{background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;margin:4px}
+#gate{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;color:var(--paper);padding:20px}
+#gate h2{color:var(--gold)}
+#gate input{text-align:center;width:220px}
+main{display:none;max-width:440px;margin:auto;background:var(--paper)}
+header{padding:70px 24px 40px;margin-top:20px;border-radius:220px 220px 0 0;border-top:10px double var(--gold)}
+section{padding:32px 24px;border-top:2px dotted var(--gold)}
+#photo{width:220px;height:280px;object-fit:cover;border-radius:110px 110px 12px 12px;border:4px solid var(--gold)}
+#timer{display:flex;justify-content:center;gap:10px}
+#timer div{width:72px;padding:10px 0;background:var(--bg);color:#fff;border-radius:36px 36px 8px 8px}
+#timer b{display:block;font-size:1.5rem;color:var(--gold)}
+table{width:100%;border-collapse:collapse;text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #e8d9b5}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <h2>আপনার জন্য একটি দাওয়াত</h2>
+  <p>ভিতরে যেতে PIN লিখুন</p>
+  <input id="pin" type="password" placeholder="PIN" aria-label="PIN">
+  <button onclick="openCard()">দাওয়াত খুলুন</button>
+  <p id="msg" role="alert"></p>
+</div>
+
+<main id="card">
+  <header>
+    <p>বিসমিল্লাহির রাহমানির রাহিম</p>
+    <h1>রহিম<br>ও<br>করিমা</h1>
+    <p>শুক্রবার, ৩০ এপ্রিল ২০২৭</p>
+  </header>
+
+  <section>
+    <img id="photo" src="photo.jpg" alt="বর ও কনে" onerror="this.parentNode.remove()">
+  </section>
+
+  <section>
+    <h2>আমন্ত্রণ</h2>
+    <p>আমাদের জীবনের নতুন অধ্যায়ের শুভক্ষণে আপনাকে সপরিবারে আমন্ত্রণ জানাচ্ছি। আপনার উপস্থিতি ও দোয়া আমাদের আনন্দ পূর্ণ করবে।</p>
+  </section>
+
+  <section>
+    <h2>আর বাকি</h2>
+    <div id="timer"></div>
+  </section>
+
+  <section>
+    <h2>অনুষ্ঠানসূচি</h2>
+    <table>
+      <tr><td>গায়ে হলুদ</td><td>২৮ এপ্রিল, সন্ধ্যা ৬টা</td></tr>
+      <tr><td>বিয়ে</td><td>৩০ এপ্রিল, সন্ধ্যা ৭টা</td></tr>
+      <tr><td>বৌভাত</td><td>২ মে, দুপুর ১টা</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>স্থান</h2>
+    <p>কমিউনিটি সেন্টারের নাম, ঢাকা</p>
+    <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Dhaka">ম্যাপ দেখুন</a>
+    <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding&dates=20270430T130000Z/20270430T170000Z&location=Dhaka">ক্যালেন্ডারে রাখুন</a>
+  </section>
+
+  <section>
+    <h2>আসছেন তো?</h2>
+    <input id="guest" placeholder="আপনার নাম" aria-label="আপনার নাম">
+    <button onclick="rsvp()">WhatsApp-এ জানান</button>
+  </section>
+</main>
+
+<script>
+function openCard(){
+  if(document.getElementById('pin').value.trim().toLowerCase()==='ss'){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('card').style.display='block';
+  } else {
+    document.getElementById('msg').textContent='PIN মেলেনি, আবার লিখুন।';
+  }
+}
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')openCard()});
+
+function tick(){
+  let s=Math.max(0,(new Date('2027-04-30T19:00:00+06:00')-new Date())/1000);
+  const v=[[s/86400,'দিন'],[s/3600%24,'ঘণ্টা'],[s/60%60,'মিনিট'],[s%60,'সেকেন্ড']];
+  document.getElementById('timer').innerHTML=v.map(x=>'<div><b>'+Math.floor(x[0]).toLocaleString('bn-BD')+'</b>'+x[1]+'</div>').join('');
+}
+tick();setInterval(tick,1000);
+
+function rsvp(){
+  const phone='8801XXXXXXXXX'; // আপনার WhatsApp নম্বর
+  const name=document.getElementById('guest').value.trim();
+  if(!name){document.getElementById('guest').focus();return}
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent('আমি '+name+', দাওয়াতে আসছি।'));
+}
+</script>
+</body>
+</html>
