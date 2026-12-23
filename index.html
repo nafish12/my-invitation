@@ -1,38 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wedding Invitation</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #5c0f1b;
-      font-family: Georgia, serif;
-    }
-    .card {
-      background: #fbf5ea;
-      color: #5c0f1b;
-      width: 85%;
-      max-width: 380px;
-      padding: 50px 20px;
-      text-align: center;
-      border: 4px double #c9a14a;
-      border-radius: 180px 180px 16px 16px;
-    }
-    h1 { font-size: 36px; margin: 16px 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f3d38;--paper:#fdf8ee;--ink:#23302c;--red:#a3173f;--gold:#e6a21a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 'Hind Siliguri',sans-serif;text-align:center}
+h1,h2{font-family:'Tiro Bangla',serif;font-weight:400;color:var(--red)}
+h1{font-size:2.8rem;line-height:1.35}
+h2{font-size:1.6rem;margin-bottom:10px}
+input,button,.btn{font:inherit;padding:11px 20px;border-radius:30px;border:1px solid var(--gold)}
+button,.btn{background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;margin:4px}
+#gate{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;color:var(--paper);padding:20px}
+#gate h2{color:var(--gold)}
+#gate input{text-align:center;width:220px}
+main{display:none;max-width:440px;margin:auto;background:var(--paper)}
+header{padding:70px 24px 40px;margin-top:20px;border-radius:220px 220px 0 0;border-top:10px double var(--gold)}
+section{padding:32px 24px;border-top:2px dotted var(--gold)}
+#photo{width:220px;height:280px;object-fit:cover;border-radius:110px 110px 12px 12px;border:4px solid var(--gold)}
+#timer{display:flex;justify-content:center;gap:10px}
+#timer div{width:72px;padding:10px 0;background:var(--bg);color:#fff;border-radius:36px 36px 8px 8px}
+#timer b{display:block;font-size:1.5rem;color:var(--gold)}
+table{width:100%;border-collapse:collapse;text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #e8d9b5}
+</style>
 </head>
 <body>
-  <div class="card">
-    <p>You are invited to the wedding of</p>
-    <h1>SOHEL<br>&amp;<br>sumaiya</h1>
-    <p>Friday, 1 january 2027 at 1:00</p>
-    <p>Sherpur,bogura, Bangladesh</p>
-  </div>
+
+<div id="gate">
+  <h2>An Invitation For You</h2>
+  <p>Enter your name </p>
+  <input id="pin" type="text" placeholder="Your name" aria-label="Your name">
+  <button onclick="openCard()">Open Invitation</button>
+  <p id="msg" role="alert"></p>
+</div>
+
+<main id="card">
+  <header>
+    <p>With Love and Joy</p>
+    <h1>Sohel<br>&<br>Sumaiya</h1>
+    <p> Friday, 1 january 2027</p>
+  </header>
+
+  <section>
+    <img id="photo" src="photo.jpg" alt="Bride and Groom" onerror="this.parentNode.remove()">
+  </section>
+
+  <section>
+    <h2>You're Invited</h2>
+    <p>As we begin a new chapter of our lives, we warmly invite you and your family. Your presence and prayers will complete our joy.</p>
+  </section>
+
+  <section>
+    <h2>Counting Down</h2>
+    <div id="timer"></div>
+  </section>
+
+  <section>
+    <h2>Schedule</h2>
+    <table>
+      <tr><td>Gaye Holud</td><td>31 december, 6 PM</td></tr>
+      <tr><td>Wedding</td><td>1 january,2pm</td></tr>
+      <tr><td>Reception</td><td>২ january,</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Venue</h2>
+    <p>sherpur,bogura</p>
+    <a class="btn" target="_blank" href="https://maps.app.goo.gl/Btgrbx2SEvZKsESw7">View Map</a>
+    <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding&dates=20270101T130000Z/20270101T170000Z&location=Dhaka">Add to Calendar</a>
+  </section>
+
+  <section>
+    <h2>Will you join us?</h2>
+    <input id="guest" placeholder="Your name" aria-label="Your name">
+    <button onclick="rsvp()">on WhatsApp</button>
+  </section>
+</main>
+
+<script>
+// শুধু এই দুই লাইন বদলাবেন
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLScadQ7R-O8G6bAHHs6qp6T7s98DVM-PjfTtDp85scYAYKubeA/formResponse';
+const NAME_ID='entry.1222767727';
+
+function openCard(){
+  const n=document.getElementById('pin').value.trim();
+  if(!n){document.getElementById('msg').textContent='Your name';return}
+  fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[NAME_ID]:n})}).catch(()=>{});
+  document.getElementById('guest').value=n;
+  document.getElementById('gate').style.display='none';
+  document.getElementById('card').style.display='block';
+}
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')openCard()});
+
+function tick(){
+  let s=Math.max(0,(new Date('2027-01-01T19:00:00')-new Date())/1000);
+  const v=[[s/86400,'Days'],[s/3600%24,'Hours'],[s/60%60,'Minutes'],[s%60,'Seconds']];
+  document.getElementById('timer').innerHTML=v.map(x=>'<div><b>'+Math.floor(x[0]).toLocaleString('bn-BD')+'</b>'+x[1]+'</div>').join('');
+}
+tick();setInterval(tick,1000);
+
+function rsvp(){
+  const phone='8801XXXXXXXXX'; // আপনার WhatsApp নম্বর
+  const name=document.getElementById('guest').value.trim();
+  if(!name){document.getElementById('guest').focus();return}
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent('I am '+name+', I will attend.'));
+}
+</script>
 </body>
 </html>
