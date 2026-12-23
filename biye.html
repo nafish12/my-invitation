@@ -72,7 +72,7 @@ td{padding:10px 4px;border-bottom:1px solid #e8d9b5}
     <h2>Venue</h2>
     <p>sherpur,bogura</p>
     <a class="btn" target="_blank" href="https://maps.app.goo.gl/Btgrbx2SEvZKsESw7">View Map</a>
-    <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding&dates=20270430T130000Z/20270430T170000Z&location=Dhaka">Add to Calendar</a>
+    <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding&dates=20270101T130000Z/20270101T170000Z&location=Dhaka">Add to Calendar</a>
   </section>
 
   <section>
@@ -89,7 +89,7 @@ const NAME_ID='entry.1222767727';
 
 function openCard(){
   const n=document.getElementById('pin').value.trim();
-  if(!n){document.getElementById('msg').textContent='আপনার নাম লিখুন।';return}
+  if(!n){document.getElementById('msg').textContent='Your name';return}
   fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[NAME_ID]:n})}).catch(()=>{});
   document.getElementById('guest').value=n;
   document.getElementById('gate').style.display='none';
@@ -98,7 +98,7 @@ function openCard(){
 document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')openCard()});
 
 function tick(){
-  let s=Math.max(0,(new Date('2027-04-30T19:00:00+06:00')-new Date())/1000);
+  let s=Math.max(0,(new Date('2027-01-01T19:00:00')-new Date())/1000);
   const v=[[s/86400,'Days'],[s/3600%24,'Hours'],[s/60%60,'Minutes'],[s%60,'Seconds']];
   document.getElementById('timer').innerHTML=v.map(x=>'<div><b>'+Math.floor(x[0]).toLocaleString('bn-BD')+'</b>'+x[1]+'</div>').join('');
 }
