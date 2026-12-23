@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>বিয়ের দাওয়াত</title>
+<title>Wedding Invitation</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f3d38;--paper:#fdf8ee;--ink:#23302c;--red:#a3173f;--gold:#e6a21a}
@@ -31,71 +31,75 @@ td{padding:10px 4px;border-bottom:1px solid #e8d9b5}
 <body>
 
 <div id="gate">
-  <h2>আপনার জন্য একটি দাওয়াত</h2>
-  <p>ভিতরে যেতে PIN লিখুন</p>
-  <input id="pin" type="password" placeholder="PIN" aria-label="PIN">
-  <button onclick="openCard()">দাওয়াত খুলুন</button>
+  <h2>An Invitation For You</h2>
+  <p>Enter your name </p>
+  <input id="pin" type="text" placeholder="Your name" aria-label="Your name">
+  <button onclick="openCard()">Open Invitation</button>
   <p id="msg" role="alert"></p>
 </div>
 
 <main id="card">
   <header>
-    <p>বিসমিল্লাহির রাহমানির রাহিম</p>
-    <h1>রহিম<br>ও<br>করিমা</h1>
-    <p>শুক্রবার, ৩০ এপ্রিল ২০২৭</p>
+    <p>With Love and Joy</p>
+    <h1>Sohel<br>&<br>Sumaiya</h1>
+    <p> Friday, 1 january 2027</p>
   </header>
 
   <section>
-    <img id="photo" src="photo.jpg" alt="বর ও কনে" onerror="this.parentNode.remove()">
+    <img id="photo" src="photo.jpg" alt="Bride and Groom" onerror="this.parentNode.remove()">
   </section>
 
   <section>
-    <h2>আমন্ত্রণ</h2>
-    <p>আমাদের জীবনের নতুন অধ্যায়ের শুভক্ষণে আপনাকে সপরিবারে আমন্ত্রণ জানাচ্ছি। আপনার উপস্থিতি ও দোয়া আমাদের আনন্দ পূর্ণ করবে।</p>
+    <h2>You're Invited</h2>
+    <p>As we begin a new chapter of our lives, we warmly invite you and your family. Your presence and prayers will complete our joy.</p>
   </section>
 
   <section>
-    <h2>আর বাকি</h2>
+    <h2>Counting Down</h2>
     <div id="timer"></div>
   </section>
 
   <section>
-    <h2>অনুষ্ঠানসূচি</h2>
+    <h2>Schedule</h2>
     <table>
-      <tr><td>গায়ে হলুদ</td><td>২৮ এপ্রিল, সন্ধ্যা ৬টা</td></tr>
-      <tr><td>বিয়ে</td><td>৩০ এপ্রিল, সন্ধ্যা ৭টা</td></tr>
-      <tr><td>বৌভাত</td><td>২ মে, দুপুর ১টা</td></tr>
+      <tr><td>Gaye Holud</td><td>31 december, 6 PM</td></tr>
+      <tr><td>Wedding</td><td>1 january,2pm</td></tr>
+      <tr><td>Reception</td><td>২ january,</td></tr>
     </table>
   </section>
 
   <section>
-    <h2>স্থান</h2>
-    <p>কমিউনিটি সেন্টারের নাম, ঢাকা</p>
-    <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Dhaka">ম্যাপ দেখুন</a>
-    <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding&dates=20270430T130000Z/20270430T170000Z&location=Dhaka">ক্যালেন্ডারে রাখুন</a>
+    <h2>Venue</h2>
+    <p>sherpur,bogura</p>
+    <a class="btn" target="_blank" href="https://maps.app.goo.gl/Btgrbx2SEvZKsESw7">View Map</a>
+    <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding&dates=20270430T130000Z/20270430T170000Z&location=Dhaka">Add to Calendar</a>
   </section>
 
   <section>
-    <h2>আসছেন তো?</h2>
-    <input id="guest" placeholder="আপনার নাম" aria-label="আপনার নাম">
-    <button onclick="rsvp()">WhatsApp-এ জানান</button>
+    <h2>Will you join us?</h2>
+    <input id="guest" placeholder="Your name" aria-label="Your name">
+    <button onclick="rsvp()">on WhatsApp</button>
   </section>
 </main>
 
 <script>
+// শুধু এই দুই লাইন বদলাবেন
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLScadQ7R-O8G6bAHHs6qp6T7s98DVM-PjfTtDp85scYAYKubeA/formResponse';
+const NAME_ID='entry.1222767727';
+
 function openCard(){
-  if(document.getElementById('pin').value.trim().toLowerCase()==='ss'){
-    document.getElementById('gate').style.display='none';
-    document.getElementById('card').style.display='block';
-  } else {
-    document.getElementById('msg').textContent='PIN মেলেনি, আবার লিখুন।';
-  }
+  const n=document.getElementById('pin').value.trim();
+  if(!n){document.getElementById('msg').textContent='আপনার নাম লিখুন।';return}
+  fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[NAME_ID]:n})}).catch(()=>{});
+  document.getElementById('guest').value=n;
+  document.getElementById('gate').style.display='none';
+  document.getElementById('card').style.display='block';
 }
 document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')openCard()});
 
 function tick(){
   let s=Math.max(0,(new Date('2027-04-30T19:00:00+06:00')-new Date())/1000);
-  const v=[[s/86400,'দিন'],[s/3600%24,'ঘণ্টা'],[s/60%60,'মিনিট'],[s%60,'সেকেন্ড']];
+  const v=[[s/86400,'Days'],[s/3600%24,'Hours'],[s/60%60,'Minutes'],[s%60,'Seconds']];
   document.getElementById('timer').innerHTML=v.map(x=>'<div><b>'+Math.floor(x[0]).toLocaleString('bn-BD')+'</b>'+x[1]+'</div>').join('');
 }
 tick();setInterval(tick,1000);
@@ -104,7 +108,7 @@ function rsvp(){
   const phone='8801XXXXXXXXX'; // আপনার WhatsApp নম্বর
   const name=document.getElementById('guest').value.trim();
   if(!name){document.getElementById('guest').focus();return}
-  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent('আমি '+name+', দাওয়াতে আসছি।'));
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent('I am '+name+', I will attend.'));
 }
 </script>
 </body>
